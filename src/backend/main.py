@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from typing import Dict, Optional, List, Any
 import sys
 import os
-sys.path.append('..')
+# sys.path.append('..')  # Removed as not needed in deployment
 from ml_service.predictor import DiseasePredictor
 from ml_service.casual_engine import CasualEngine as CausalEngine
 import sqlite3
