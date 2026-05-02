@@ -2,12 +2,19 @@ import joblib
 import json 
 import numpy as np 
 import pandas as pd 
+import os
 
 class DiseasePredictor: 
     def __init__(self): 
-        self.model = joblib.load('ml_service/disease_model.pkl')
-        self.label_encoder = joblib.load('ml_service/label_encoder.pkl') 
-        with open('ml_service/symptoms.json', 'r') as f: 
+        # Get the directory of this script
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        model_path = os.path.join(script_dir, 'disease_model.pkl')
+        encoder_path = os.path.join(script_dir, 'label_encoder.pkl')
+        features_path = os.path.join(script_dir, 'feature_mapping.json')
+        
+        self.model = joblib.load(model_path)
+        self.label_encoder = joblib.load(encoder_path) 
+        with open(features_path, 'r') as f: 
             self.symptoms = json.load(f) 
 
 
